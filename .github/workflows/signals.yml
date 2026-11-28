@@ -1,13 +1,14 @@
 name: signals
 
-# Keeps the SIGNALS block honest without anyone touching it: the language
-# table is re-tallied from the project stack lines, and the footer is stamped
-# with the date of the newest commit. Commits only when something changed.
+# Keeps SIGNALS honest without anyone touching it: the contribution numbers
+# are read from GitHub's calendar, the language table is re-tallied from the
+# project stack lines, and the footer is stamped with the newest commit date.
+# Commits only when something actually changed.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Read contributions from GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: wachanga173
+        run: python3 scripts/update_stats.py
       - name: Recompute signals
         run: python3 scripts/update_signals.py
       - name: Commit if changed
