@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-label="Technologies named across the projects">
+<rect width="1200" height="550" fill="#0D1117"/>
+<text x="8" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="4" fill="#03ABA1">NAMED IN THE WORK</text>
+<text x="1192" y="52" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2" fill="#6E7681">20 NAMED ACROSS 5 PROJECTS</text>
+<line x1="8" y1="72" x2="1192" y2="72" stroke="#1F262E" stroke-width="1"/>
+<text x="8" y="98" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="12" fill="#6E7681">every technology a project names, counted once per project</text>
+<text x="8" y="146" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">JavaScript</text>
+<rect x="172" y="135" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="135" width="862" height="12" rx="3" fill="#03ABA1"/>
+<text x="1192" y="146" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">3 · 15%</text>
+<text x="8" y="180" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">HTML</text>
+<rect x="172" y="169" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="169" width="575" height="12" rx="3" fill="#03ABA1"/>
+<text x="1192" y="180" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="214" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">CSS</text>
+<rect x="172" y="203" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="203" width="575" height="12" rx="3" fill="#03ABA1"/>
+<text x="1192" y="214" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="248" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">MySQL</text>
+<rect x="172" y="237" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="237" width="575" height="12" rx="3" fill="#066C7B"/>
+<text x="1192" y="248" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="282" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">React</text>
+<rect x="172" y="271" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="271" width="575" height="12" rx="3" fill="#066C7B"/>
+<text x="1192" y="282" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="316" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">Node.js</text>
+<rect x="172" y="305" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="305" width="575" height="12" rx="3" fill="#066C7B"/>
+<text x="1192" y="316" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="350" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">Express</text>
+<rect x="172" y="339" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="339" width="575" height="12" rx="3" fill="#0E4B54"/>
+<text x="1192" y="350" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="384" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">Tailwind CSS</text>
+<rect x="172" y="373" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="373" width="575" height="12" rx="3" fill="#0E4B54"/>
+<text x="1192" y="384" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">2 · 10%</text>
+<text x="8" y="418" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">TypeScript</text>
+<rect x="172" y="407" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="407" width="287" height="12" rx="3" fill="#0E4B54"/>
+<text x="1192" y="418" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">1 · 5%</text>
+<text x="8" y="452" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">Docker</text>
+<rect x="172" y="441" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="441" width="287" height="12" rx="3" fill="#0E4B54"/>
+<text x="1192" y="452" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">1 · 5%</text>
+<text x="8" y="486" font-family="ui-sans-serif, Helvetica, Arial, sans-serif" font-size="14" fill="#C9D1D9">MongoDB</text>
+<rect x="172" y="475" width="862" height="12" rx="3" fill="#161B22"/>
+<rect x="172" y="475" width="287" height="12" rx="3" fill="#0E4B54"/>
+<text x="1192" y="486" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6E7681">1 · 5%</text>
+</svg>
