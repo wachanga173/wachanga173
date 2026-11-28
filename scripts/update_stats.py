@@ -10,12 +10,19 @@ and the script still exits 0.
 
     python scripts/update_stats.py
 
-Only the block between STATS:START and STATS:END is touched, and only when a
-number actually changed.
+Two things are written, and only when a number actually changed:
+
+* the one-line caption between STATS:START and STATS:END, which is the exact
+  figure straight from the calendar;
+* a short ``v=`` stamp on the stats and streak cards. The cards cache for hours
+  at the service and again at GitHub's image proxy, so the stamp — derived from
+  the numbers themselves — is what makes them refetch, and it stays identical
+  while nothing has moved.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -28,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 LOGIN = os.environ.get("GH_LOGIN") or "wachanga173"
 START, END = "<!-- STATS:START -->", "<!-- STATS:END -->"
+CARD_HOSTS = ("streak-stats.demolab.com", "github-readme-stats.vercel.app")
 
 CALENDAR = "https://github.com/users/{login}/contributions"
 MIRROR = "https://github-contributions-api.jogruber.de/v4/{login}?y=last"
@@ -130,26 +138,37 @@ def span(start: date | None, end: date | None) -> str:
 
 
 def render(stats: dict) -> str:
-    if stats["current"]:
-        days = f"day{'s' if stats['current'] != 1 else ''}"
-        current = f"<b>{stats['current']} {days}</b> ({span(stats['current_start'], stats['current_end'])})"
-    else:
-        current = "<b>none</b>"
+    streak = f"<b>{stats['current']} day{'s' if stats['current'] != 1 else ''}</b>" \
+        if stats["current"] else "<b>none</b>"
+    longest = f"<b>{stats['longest']} days</b>" if stats["longest"] else "<b>none</b>"
+    return (
+        '<p align="center"><sub>'
+        f"<b>{stats['total']:,}</b> contributions in the last year "
+        f"&nbsp;·&nbsp; <b>{stats['active']:,}</b> active days "
+        f"&nbsp;·&nbsp; current streak {streak} ({span(stats['current_start'], stats['current_end'])})"
+        f"&nbsp;·&nbsp; longest {longest} ({span(stats['longest_start'], stats['longest_end'])})"
+        "</sub></p>"
+    )
 
-    longest = (f"<b>{stats['longest']} days</b> "
-               f"({span(stats['longest_start'], stats['longest_end'])})") \
-        if stats["longest"] else "<b>none</b>"
 
-    return "\n".join([
-        '<p align="center">',
-        f"  <sub><b>{stats['total']:,}</b> contributions in the last year "
-        f"&nbsp;·&nbsp; <b>{stats['active']:,}</b> active days</sub>",
-        "</p>",
-        "",
-        '<p align="center">',
-        f"  <sub>Current streak {current} &nbsp;·&nbsp; longest {longest}</sub>",
-        "</p>",
-    ])
+def version(stats: dict) -> str:
+    """Identical numbers give an identical stamp, so the cards are not re-fetched
+    for nothing and no commit is produced."""
+    seed = f"{stats['total']}:{stats['active']}:{stats['current']}:{stats['longest']}"
+    return hashlib.sha1(seed.encode()).hexdigest()[:10]
+
+
+def stamp_cards(text: str, mark: str) -> str:
+    """Point the card URLs at a new cache key; the images then refetch."""
+    lines = []
+    for line in text.split("\n"):
+        if any(host in line for host in CARD_HOSTS):
+            if re.search(r"([?&])v=[0-9a-f]+", line):
+                line = re.sub(r"([?&])v=[0-9a-f]+", rf"\1v={mark}", line, count=1)
+            else:
+                line = re.sub(r'("https://[^"]+?)"', rf'\1&v={mark}"', line, count=1)
+        lines.append(line)
+    return "\n".join(lines)
 
 
 def main() -> int:
@@ -175,6 +194,7 @@ def main() -> int:
 
     stats = summarise(days, date.today())
     body = render(stats)
+    mark = version(stats)
 
     original = README.read_bytes().decode("utf-8")
     newline = "\r\n" if "\r\n" in original else "\n"
@@ -186,6 +206,7 @@ def main() -> int:
         return 1
 
     updated = pattern.sub(lambda _: f"{START}\n{body}\n{END}", text, count=1)
+    updated = stamp_cards(updated, mark)
     if updated == text:
         print(f"contributions already current ({source})")
         return 0
