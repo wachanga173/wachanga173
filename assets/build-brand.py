@@ -1,13 +1,14 @@
 """Builds hero.svg and private-section.svg from the brand logo.
 
-Usage: python3 build-brand.py  (run from files/assets)
+Usage: python3 assets/build-brand.py   (works from any directory)
 The logo paths are inlined so the SVGs stay self-contained when GitHub
 renders them inside an <img> tag (no external references allowed).
 """
 import re
+from pathlib import Path
 
-SRC = "../wachangaCorporation.svg"
-src = open(SRC).read()
+HERE = Path(__file__).resolve().parent
+src = (HERE / "wachangaCorporation.svg").read_text(encoding="utf-8")
 paths = re.findall(r"<path\b[^>]*/>", src, re.S)
 assert paths, "no paths found in logo"
 paths = ["  " + p.strip() for p in paths]
@@ -108,6 +109,6 @@ DIVIDER = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 460" wid
 </svg>
 '''
 
-open("hero.svg", "w").write(HERO)
-open("private-section.svg", "w").write(DIVIDER)
+(HERE / "hero.svg").write_text(HERO, encoding="utf-8")
+(HERE / "private-section.svg").write_text(DIVIDER, encoding="utf-8")
 print("written")

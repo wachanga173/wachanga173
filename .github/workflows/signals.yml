@@ -1,0 +1,40 @@
+name: signals
+
+# Keeps the SIGNALS block honest without anyone touching it: the language
+# table is re-tallied from the project stack lines, and the footer is stamped
+# with the date of the newest commit. Commits only when something changed.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signals
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Recompute signals
+        run: python3 scripts/update_signals.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "signals unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: refresh signals"
+          git push
