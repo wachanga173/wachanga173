@@ -118,9 +118,9 @@ A printed menu is out of date the moment a dish runs out. Here the menu is the d
 
 Bookkeeping, invoicing and the tax file are the three things a small business cannot afford to have behind a login it cannot reach. KenyaBooks runs on the machine it is installed on, with KRA eTIMS integration, M-Pesa records and spreadsheet export built in. No subscription, no cloud — the books stay where the business keeps them.
 
-> `TypeScript` `JavaScript` — *offline first · KRA eTIMS · M-Pesa · no subscription*
+> `TypeScript` `JavaScript` `Electron` `SQLite` — *offline first · KRA eTIMS · M-Pesa · no subscription*
 
-<img height="32" src="https://skillicons.dev/icons?i=ts,js&theme=dark" alt="TypeScript, JavaScript" />
+<img height="32" src="https://skillicons.dev/icons?i=ts,js,electron,sqlite&theme=dark" alt="TypeScript, JavaScript, Electron, SQLite" />
 
 <br/>
 
@@ -196,34 +196,36 @@ The product was already good; the web presence was a phone number on a flyer. Th
 <sub>**The languages below are counted once, from the projects in this page** — public and private alike. The contributions are GitHub's own calendar.</sub>
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=wachanga173&show_icons=true&rank_icon=github&hide_border=true&bg_color=0D1117&title_color=03ABA1&icon_color=066C7B&text_color=C9D1D9&border_radius=8&cache_seconds=1440&v=15b3e15cb5" alt="GitHub stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=wachanga173&show_icons=true&rank_icon=github&hide_border=true&bg_color=0D1117&title_color=03ABA1&icon_color=066C7B&text_color=C9D1D9&border_radius=8&cache_seconds=1440&v=67974908e1" alt="GitHub stats" />
 </p>
 
 <!-- STATS:START -->
-<p align="center"><sub><b>1,999</b> contributions in the last year &nbsp;·&nbsp; <b>182</b> active days &nbsp;·&nbsp; current streak <b>2 days</b> (Dec 1 – 2)&nbsp;·&nbsp; longest <b>16 days</b> (Apr 1 – 16)</sub></p>
+<p align="center"><sub><b>2,002</b> contributions in the last year &nbsp;·&nbsp; <b>182</b> active days &nbsp;·&nbsp; current streak <b>2 days</b> (Dec 1 – 2)&nbsp;·&nbsp; longest <b>16 days</b> (Apr 1 – 16)</sub></p>
 <!-- STATS:END -->
 
 <!-- LANGS:START -->
-<sub>**23 named mentions across 6 projects** — recomputed from the stack line of every entry above, once per project.</sub>
+<sub>**25 named mentions across 6 projects** — recomputed from the stack line of every entry above, once per project.</sub>
 
 | Technology | Projects | Weight |
 |:--|:--:|:--|
-| JavaScript | 4 | `██████████` 17% |
-| MySQL | 3 | `████████░░` 13% |
-| React | 2 | `█████░░░░░` 9% |
-| Node.js | 2 | `█████░░░░░` 9% |
-| Express | 2 | `█████░░░░░` 9% |
-| Tailwind CSS | 2 | `█████░░░░░` 9% |
-| HTML | 2 | `█████░░░░░` 9% |
-| CSS | 2 | `█████░░░░░` 9% |
+| JavaScript | 4 | `██████████` 16% |
+| MySQL | 3 | `████████░░` 12% |
+| React | 2 | `█████░░░░░` 8% |
+| Node.js | 2 | `█████░░░░░` 8% |
+| Express | 2 | `█████░░░░░` 8% |
+| Tailwind CSS | 2 | `█████░░░░░` 8% |
+| HTML | 2 | `█████░░░░░` 8% |
+| CSS | 2 | `█████░░░░░` 8% |
 | Docker | 1 | `██░░░░░░░░` 4% |
 | MongoDB | 1 | `██░░░░░░░░` 4% |
 | Typescript | 1 | `██░░░░░░░░` 4% |
 | TypeScript | 1 | `██░░░░░░░░` 4% |
+| Electron | 1 | `██░░░░░░░░` 4% |
+| SQLite | 1 | `██░░░░░░░░` 4% |
 <!-- LANGS:END -->
 
 <p align="center">
-  <img width="470" src="https://streak-stats.demolab.com?user=wachanga173&hide_border=true&background=0D1117&stroke=066C7B&ring=03ABA1&fire=03ABA1&currStreakNum=C9D1D9&currStreakLabel=03ABA1&sideNums=C9D1D9&sideLabels=C9D1D9&dates=6E7681&v=15b3e15cb5" alt="Contribution streak" />
+  <img width="470" src="https://streak-stats.demolab.com?user=wachanga173&hide_border=true&background=0D1117&stroke=066C7B&ring=03ABA1&fire=03ABA1&currStreakNum=C9D1D9&currStreakLabel=03ABA1&sideNums=C9D1D9&sideLabels=C9D1D9&dates=6E7681&v=67974908e1" alt="Contribution streak" />
 </p>
 
 <br/>
