@@ -80,9 +80,12 @@ class LocalEditorTest(unittest.TestCase):
         )
         self.assertEqual(status, 200)
         original = json.loads(response)
+        first_stack = next(
+            line for line in original["text"].splitlines() if line.startswith("> `")
+        )
         updated_text = original["text"].replace(
-            "> `JavaScript` `HTML` `CSS` `MySQL` —",
-            "> `JavaScript` `HTML` `CSS` `MySQL` `Go` —",
+            first_stack,
+            first_stack.replace(" —", " `EditorTestTechnology` —", 1),
             1,
         )
         headers = {
@@ -98,8 +101,13 @@ class LocalEditorTest(unittest.TestCase):
 
         self.assertEqual(status, 200)
         saved = json.loads(response)
-        self.assertIn("| Go | 1 |", saved["text"])
-        self.assertIn("21 named mentions across 5 projects", saved["text"])
+        self.assertIn("| EditorTestTechnology | 1 |", saved["text"])
+        projects = editor.update_signals.stacks(updated_text)
+        mentions = sum(count for _, count in editor.update_signals.tally(projects))
+        self.assertIn(
+            f"{mentions} named mentions across {len(projects)} projects",
+            saved["text"],
+        )
         actual = self.readme_path.read_bytes().decode("utf-8").replace("\r\n", "\n")
         self.assertEqual(actual, saved["text"])
 
