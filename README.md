@@ -47,48 +47,8 @@ Every entry below is running right now. Where the source can be read, the reposi
 
 <br/>
 
-<a name="mavuno-bora"></a>
-### <samp>01</samp>&nbsp; Mavuno Bora
-
-![TYPE WEB APP](https://img.shields.io/badge/TYPE-WEB%20APP-066C7B?style=flat-square&labelColor=0D1117)
-![STATUS LIVE](https://img.shields.io/badge/STATUS-LIVE-0E4B54?style=flat-square&labelColor=0D1117)
-
-**A one-page site for a fertiliser made on the farm, built to turn a passer-by into a customer.**
-
-The product was already good; the web presence was a phone number on a flyer. The page leads with what the fertiliser is and how it is made, keeps the products and prices in one scannable block, and puts the "talk to us" route within a single scroll. No account, no cart, no funnel.
-
-> `JavaScript` `HTML` `CSS` `MySQL` — *single page · products & prices · enquiry first*
-
-<img height="32" src="https://skillicons.dev/icons?i=js,html,css,mysql&theme=dark" alt="JavaScript, HTML, CSS, MySQL" />
-
-<br/>
-
-**[Live site →](https://mavunobora-sage.vercel.app)**
-
-<br/>
-
-<a name="kenya-books"></a>
-### <samp>02</samp>&nbsp; Kenya-Books
-
-![TYPE DESKTOP APP](https://img.shields.io/badge/TYPE-DESKTOP%20APP-066C7B?style=flat-square&labelColor=0D1117)
-![STATUS LIVE](https://img.shields.io/badge/STATUS-LIVE-0E4B54?style=flat-square&labelColor=0D1117)
-
-**Accounting that keeps working when the connection does not.**
-
-Bookkeeping, invoicing and the tax file are the three things a small business cannot afford to have behind a login it cannot reach. KenyaBooks runs on the machine it is installed on, with KRA eTIMS integration, M-Pesa records and spreadsheet export built in. No subscription, no cloud — the books stay where the business keeps them.
-
-> `TypeScript` `JavaScript` — *offline first · KRA eTIMS · M-Pesa · no subscription*
-
-<img height="32" src="https://skillicons.dev/icons?i=ts,js&theme=dark" alt="TypeScript, JavaScript" />
-
-<br/>
-
-**[Live site →](https://kenya-books.vercel.app)**
-
-<br/>
-
 <a name="online-pharmacy"></a>
-### <samp>03</samp>&nbsp; Trusted Online Pharmacy
+### <samp>01</samp>&nbsp; Trusted Online Pharmacy
 
 ![TYPE WEB APP](https://img.shields.io/badge/TYPE-WEB%20APP-066C7B?style=flat-square&labelColor=0D1117)
 ![PLATFORM PWA](https://img.shields.io/badge/PLATFORM-PWA-6E7681?style=flat-square&labelColor=0D1117)
@@ -109,7 +69,7 @@ Medicine is the one thing people will not buy from a site they do not trust, so 
 <br/>
 
 <a name="cafeteria"></a>
-### <samp>04</samp>&nbsp; Cafeteria
+### <samp>02</samp>&nbsp; Cafeteria
 
 ![TYPE WEB APP](https://img.shields.io/badge/TYPE-WEB%20APP-066C7B?style=flat-square&labelColor=0D1117)
 ![STATUS LIVE](https://img.shields.io/badge/STATUS-LIVE-0E4B54?style=flat-square&labelColor=0D1117)
@@ -125,6 +85,46 @@ A printed menu is out of date the moment a dish runs out. Here the menu is the d
 <br/>
 
 **[Live site →](https://freshbites-lakes.vercel.app)**
+
+<br/>
+
+<a name="peter-wachanga"></a>
+### <samp>03</samp>&nbsp; Peter Wachanga
+
+![TYPE WEB APP](https://img.shields.io/badge/TYPE%20WEB%20APP-066C7B?style=flat-square&labelColor=0D1117)
+![STATUS LIVE](https://img.shields.io/badge/STATUS%20LIVE-0E4B54?style=flat-square&labelColor=0D1117)
+
+**This is my portfolio telling more about my work**
+
+
+
+> `Typescript` `JavaScript` `MySQL`
+
+<img height="32" src="https://skillicons.dev/icons?i=typescript,js,mysql&theme=dark" alt="Typescript, JavaScript, MySQL" />
+
+<br/>
+
+**[Live site →](https://peter-wachanga.vercel.app)**
+
+<br/>
+
+<a name="kenya-books"></a>
+### <samp>04</samp>&nbsp; Kenya-Books
+
+![TYPE DESKTOP APP](https://img.shields.io/badge/TYPE-DESKTOP%20APP-066C7B?style=flat-square&labelColor=0D1117)
+![STATUS LIVE](https://img.shields.io/badge/STATUS-LIVE-0E4B54?style=flat-square&labelColor=0D1117)
+
+**Accounting that keeps working when the connection does not.**
+
+Bookkeeping, invoicing and the tax file are the three things a small business cannot afford to have behind a login it cannot reach. KenyaBooks runs on the machine it is installed on, with KRA eTIMS integration, M-Pesa records and spreadsheet export built in. No subscription, no cloud — the books stay where the business keeps them.
+
+> `TypeScript` `JavaScript` — *offline first · KRA eTIMS · M-Pesa · no subscription*
+
+<img height="32" src="https://skillicons.dev/icons?i=ts,js&theme=dark" alt="TypeScript, JavaScript" />
+
+<br/>
+
+**[Live site →](https://kenya-books.vercel.app)**
 
 <br/>
 
@@ -149,23 +149,23 @@ A game built to be finished in one sitting: levels that get meaner, and nothing 
 
 <br/>
 
-<a name="peter-wachanga"></a>
-### <samp>06</samp>&nbsp; Peter Wachanga
+<a name="mavuno-bora"></a>
+### <samp>06</samp>&nbsp; Mavuno Bora
 
-![TYPE WEB APP](https://img.shields.io/badge/TYPE%20WEB%20APP-066C7B?style=flat-square&labelColor=0D1117)
-![STATUS LIVE](https://img.shields.io/badge/STATUS%20LIVE-0E4B54?style=flat-square&labelColor=0D1117)
+![TYPE WEB APP](https://img.shields.io/badge/TYPE-WEB%20APP-066C7B?style=flat-square&labelColor=0D1117)
+![STATUS LIVE](https://img.shields.io/badge/STATUS-LIVE-0E4B54?style=flat-square&labelColor=0D1117)
 
-**This is my portfolio telling more about my work**
+**A one-page site for a fertiliser made on the farm, built to turn a passer-by into a customer.**
 
+The product was already good; the web presence was a phone number on a flyer. The page leads with what the fertiliser is and how it is made, keeps the products and prices in one scannable block, and puts the "talk to us" route within a single scroll. No account, no cart, no funnel.
 
+> `JavaScript` `HTML` `CSS` `MySQL` — *single page · products & prices · enquiry first*
 
-> `Typescript` `JavaScript` `MySQL`
-
-<img height="32" src="https://skillicons.dev/icons?i=typescript,js,mysql&theme=dark" alt="Typescript, JavaScript, MySQL" />
+<img height="32" src="https://skillicons.dev/icons?i=js,html,css,mysql&theme=dark" alt="JavaScript, HTML, CSS, MySQL" />
 
 <br/>
 
-**[Live site →](https://peter-wachanga.vercel.app)**
+**[Live site →](https://mavunobora-sage.vercel.app)**
 
 <br/>
 
@@ -210,16 +210,16 @@ A game built to be finished in one sitting: levels that get meaner, and nothing 
 |:--|:--:|:--|
 | JavaScript | 4 | `██████████` 17% |
 | MySQL | 3 | `████████░░` 13% |
-| HTML | 2 | `█████░░░░░` 9% |
-| CSS | 2 | `█████░░░░░` 9% |
 | React | 2 | `█████░░░░░` 9% |
 | Node.js | 2 | `█████░░░░░` 9% |
 | Express | 2 | `█████░░░░░` 9% |
 | Tailwind CSS | 2 | `█████░░░░░` 9% |
-| TypeScript | 1 | `██░░░░░░░░` 4% |
+| HTML | 2 | `█████░░░░░` 9% |
+| CSS | 2 | `█████░░░░░` 9% |
 | Docker | 1 | `██░░░░░░░░` 4% |
 | MongoDB | 1 | `██░░░░░░░░` 4% |
 | Typescript | 1 | `██░░░░░░░░` 4% |
+| TypeScript | 1 | `██░░░░░░░░` 4% |
 <!-- LANGS:END -->
 
 <p align="center">
