@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="editor-token" content="__EDITOR_TOKEN__" />
+<title>README editor</title>
+<style>
+  :root {
+    --bg: #080b11; --panel: #0d1117; --panel-2: #11161d; --line: #1f262e;
+    --text: #c9d1d9; --muted: #6e7681; --teal: #03aba1; --deep: #066c7b;
+    --warn: #e3b341; --bad: #f85149;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+           border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; flex-wrap: wrap; }
+  header h1 { font: 600 13px var(--mono); letter-spacing: .22em; color: var(--teal); margin: 0; text-transform: uppercase; }
+  header .spacer { flex: 1; }
+  main { display: grid; grid-template-columns: 232px minmax(0, 1fr) 340px; min-height: calc(100vh - 54px); }
+  nav { border-right: 1px solid var(--line); padding: 14px 10px; }
+  nav .section { font: 600 10px var(--mono); letter-spacing: .16em; color: var(--muted); padding: 6px 8px; }
+  nav button.item { display: block; width: 100%; text-align: left; background: none; border: 0;
+                    color: var(--text); padding: 7px 9px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  nav button.item:hover { background: var(--panel-2); }
+  nav button.item.active { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--teal); }
+  nav .num { font: 600 10px var(--mono); color: var(--muted); margin-right: 6px; }
+  nav .add { margin: 10px 8px 0; }
+  .project-actions { display: flex; gap: 4px; margin-left: auto; }
+  .project-actions span { color: var(--muted); padding: 0 2px; }
+  .project-actions span:hover { color: var(--teal); }
+  section.editor { padding: 18px 24px 40px; overflow-y: auto; max-height: calc(100vh - 54px); }
+  aside { border-left: 1px solid var(--line); padding: 16px 18px; overflow-y: auto;
+          max-height: calc(100vh - 54px); background: var(--panel); }
+  aside h2 { font: 600 10px var(--mono); letter-spacing: .16em; color: var(--muted);
+             text-transform: uppercase; margin: 0 0 10px; }
+  label { display: block; margin: 0 0 12px; }
+  label > span { display: block; font: 500 11px var(--mono); letter-spacing: .08em;
+                 color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
+  input[type=text], input[type=url], input[type=email], textarea {
+    width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 8px 10px; font: 13px/1.5 var(--sans); }
+  textarea { resize: vertical; min-height: 72px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--deep); box-shadow: 0 0 0 3px rgba(3,171,161,.12); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { font: 500 12px var(--sans); border-radius: 6px; padding: 7px 13px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--panel-2); color: var(--text); }
+  button:hover { border-color: var(--deep); }
+  button.primary { background: var(--deep); border-color: var(--deep); color: #fff; }
+  button.primary:hover { background: var(--teal); border-color: var(--teal); color: #06121a; }
+  button.ghost { background: none; }
+  button:disabled { opacity: .45; cursor: default; }
+  .badges { display: flex; flex-direction: column; gap: 8px; }
+  .badge-row { display: grid; grid-template-columns: 1fr 110px 30px; gap: 8px; align-items: center; }
+  .swatch { width: 100%; height: 30px; border: 1px solid var(--line); border-radius: 6px;
+            background: var(--panel-2); color: var(--text); font: 11px var(--mono); }
+  .icon-btn { background: none; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; }
+  .icon-btn:hover { color: var(--bad); }
+  pre.preview { background: #060910; border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+                overflow-x: auto; font: 11px/1.6 var(--mono); color: #8b98a5; white-space: pre-wrap;
+                word-break: break-word; margin: 0; }
+  .status { font: 11px var(--mono); color: var(--muted); }
+  .status.ok { color: var(--teal); } .status.bad { color: var(--bad); } .status.warn { color: var(--warn); }
+  .hint { font: 11px var(--sans); color: var(--muted); margin: -6px 0 12px; }
+  .divider { height: 1px; background: var(--line); margin: 18px 0; }
+  .empty { color: var(--muted); padding: 30px 10px; text-align: center; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 20px; max-width: 620px; background: var(--panel); }
+  .card h2 { font: 600 11px var(--mono); letter-spacing: .16em; color: var(--teal); margin: 0 0 12px; text-transform: uppercase; }
+  .card p { margin: 0 0 10px; color: var(--text); }
+  .card ol { margin: 0 0 14px; padding-left: 20px; color: var(--text); }
+  .card code { font: 12px var(--mono); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+  .banner { border: 1px solid var(--bad); background: rgba(248,81,73,.08); color: #ffb3ad;
+            border-radius: 8px; padding: 10px 12px; font-size: 12px; margin-bottom: 16px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 200px minmax(0,1fr); } aside { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>README editor</h1>
+  <span class="status" id="dirty"></span>
+  <span class="spacer"></span>
+  <span class="status" id="status"></span>
+  <button id="reload" title="discard local edits and re-read README.md">Reload</button>
+  <button class="primary" id="save" disabled>Save README.md</button>
+</header>
+
+<main>
+  <nav>
+    <div class="section">LINKS</div>
+    <button class="item" data-view="profile">Profile &amp; contact</button>
+    <button class="item" data-view="local">Local editing</button>
+    <div class="section" style="margin-top:14px">PROJECTS</div>
+    <div id="projectList"></div>
+    <button class="add ghost" id="addProject">+ Add project</button>
+  </nav>
+
+  <section class="editor" id="editor"></section>
+
+  <aside>
+    <h2>Block preview</h2>
+    <pre class="preview" id="preview">Select a project.</pre>
+  </aside>
+</main>
+
+<script src="editor-core.js"></script>
+<script>
+"use strict";
+
+const state = { text: "", sha: "", model: null, view: "profile", index: 0,
+                dirty: false, guard: true, loaded: false };
+
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const localToken = document.querySelector('meta[name="editor-token"]').content;
+
+async function localRequest(method, body) {
+  const res = await fetch("/api/readme", {
+    method,
+    headers: {
+      "X-Editor-Token": localToken,
+      ...(method === "PUT" ? { "If-Match": state.sha } : {}),
+      ...(body === undefined ? {} : { "Content-Type": "text/plain;charset=utf-8" })
+    },
+    body
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+async function loadReadme() {
+  const data = await localRequest("GET");
+  state.text = data.text.replace(/\r\n/g, "\n");
+  state.sha = data.sha;
+  state.model = ProfileCore.parse(state.text);
+  state.guard = ProfileCore.applyModel(state.model, state.text) === state.text;
+  state.loaded = true;
+  state.dirty = false;
+  render();
+}
+
+async function saveReadme() {
+  const updated = ProfileCore.applyModel(state.model, state.text);
+  if (updated === state.text) { setStatus("nothing to save", ""); return; }
+  setStatus("saving README.md…", "");
+  el("save").disabled = true;
+  try {
+    const data = await localRequest("PUT", updated);
+    state.text = data.text.replace(/\r\n/g, "\n");
+    state.sha = data.sha;
+    state.model = ProfileCore.parse(state.text);
+    state.guard = ProfileCore.applyModel(state.model, state.text) === state.text;
+    state.dirty = false;
+    render();
+    setStatus("saved locally — commit and push when ready", "ok");
+  } catch (e) {
+    setStatus("save failed: " + e.message, "bad");
+  } finally {
+    el("save").disabled = !state.loaded || !state.guard || !state.dirty;
+  }
+}
+
+/* ── UI ─────────────────────────────────────────────────────────────── */
+
+function setStatus(text, kind) {
+  el("status").textContent = text;
+  el("status").className = "status " + (kind || "");
+}
+
+function markDirty() {
+  state.dirty = true;
+  el("dirty").textContent = "unsaved changes";
+  el("dirty").className = "status warn";
+  el("save").disabled = !state.loaded || !state.guard || !state.model;
+}
+
+function current() { return state.model.projects[state.index]; }
+
+function renderNav() {
+  const list = el("projectList");
+  list.innerHTML = "";
+  (state.model ? state.model.projects : []).forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "item" + (state.view === "project" && i === state.index ? " active" : "");
+    b.innerHTML = `<span class="num">${String(i + 1).padStart(2, "0")}</span>${esc(p.title || "Untitled")}
+      <span class="project-actions"><span data-up="${i}" title="move up">↑</span><span data-down="${i}" title="move down">↓</span><span data-del="${i}" title="delete">✕</span></span>`;
+    b.addEventListener("click", (event) => {
+      const { up, down, del } = event.target.dataset;
+      if (up !== undefined) return move(+up, -1);
+      if (down !== undefined) return move(+down, 1);
+      if (del !== undefined) return remove(+del);
+      state.view = "project"; state.index = i; render();
+    });
+    list.appendChild(b);
+  });
+  document.querySelectorAll("nav [data-view]").forEach((b) =>
+    b.classList.toggle("active", state.view === b.dataset.view));
+}
+
+function move(i, delta) {
+  const j = i + delta;
+  if (j < 0 || j >= state.model.projects.length) return;
+  const [p] = state.model.projects.splice(i, 1);
+  state.model.projects.splice(j, 0, p);
+  state.index = j; state.view = "project";
+  markDirty(); render();
+}
+
+function remove(i) {
+  if (!confirm(`Delete “${state.model.projects[i].title}”? It leaves the page when you commit.`)) return;
+  state.model.projects.splice(i, 1);
+  state.index = Math.max(0, Math.min(state.index, state.model.projects.length - 1));
+  markDirty(); render();
+}
+
+function addProject() {
+  state.model.projects.push({
+    title: "New project",
+    badges: [{ label: "TYPE WEB APP", color: "066C7B" }, { label: "STATUS LIVE", color: "0E4B54" }],
+    headline: "One bold sentence — the project's whole reason for existing.",
+    prose: ["Two or three sentences of plain language: the problem, who it is for, what it does."],
+    stack: ["JavaScript"],
+    details: "three concrete details, measured",
+    source: "", live: ""
+  });
+  state.index = state.model.projects.length - 1;
+  state.view = "project";
+  markDirty(); render();
+}
+
+function field(label, value, oninput, opts = {}) {
+  const wrap = document.createElement("label");
+  wrap.innerHTML = `<span>${esc(label)}</span>`;
+  const input = document.createElement(opts.textarea ? "textarea" : "input");
+  if (!opts.textarea) input.type = opts.type || "text";
+  if (opts.placeholder) input.placeholder = opts.placeholder;
+  if (opts.value) input.value = opts.value;
+  else input.value = value ?? "";
+  if (opts.readonly) input.readOnly = true;
+  input.addEventListener("input", () => {
+    if (opts.readonly) return;
+    oninput(input.value); markDirty(); schedulePreview();
+  });
+  wrap.appendChild(input);
+  return wrap;
+}
+
+function render() {
+  renderNav();
+  el("save").disabled = !state.loaded || !state.guard || !state.model || !state.dirty;
+  const box = el("editor");
+  box.innerHTML = "";
+
+  if (!state.loaded) return renderLocalStart(box);
+
+  if (!state.guard) {
+    const banner = document.createElement("div");
+    banner.className = "banner";
+    banner.textContent = "This README has a layout the editor does not fully recognise, so saving is " +
+      "disabled — it would rewrite lines it never read. Nothing has been changed.";
+    box.appendChild(banner);
+  }
+
+  if (state.view === "local") return renderLocalInfo(box);
+  if (state.view === "profile") return renderProfile(box);
+  return renderProject(box);
+}
+
+function renderLocalStart(box) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = "<h2>README editor</h2><p>Loading README.md from this local checkout…</p>" +
+    "<p>No GitHub login, personal access token, or remote write access is used.</p>";
+  box.appendChild(card);
+}
+
+function renderLocalInfo(box) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <h2>Local-only editor</h2>
+    <p>This page runs from a Python server bound to this computer only. It reads and writes the
+       <code>README.md</code> in this checkout; it does not call GitHub or send your content elsewhere.</p>
+    <p>Saving updates the local file. Review it, then use your usual Git workflow to commit and push.
+       The repository's Actions workflow refreshes the generated language table and date afterward.</p>`;
+  box.appendChild(card);
+}
+
+function renderProfile(box) {
+  const social = state.model.social;
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = "The four chips under the name. Labels are fixed; only the destinations change.";
+  box.appendChild(hint);
+  box.appendChild(field("Portfolio", social.portfolio, (v) => { social.portfolio = v; }, { type: "url" }));
+  box.appendChild(field("LinkedIn", social.linkedin, (v) => { social.linkedin = v; }, { type: "url" }));
+  box.appendChild(field("Email", social.email, (v) => { social.email = v; }, { type: "email" }));
+  box.appendChild(field("GitHub", social.github, (v) => { social.github = v; }, { type: "url" }));
+
+  const divider = document.createElement("div");
+  divider.className = "divider";
+  box.appendChild(divider);
+
+  const head = document.createElement("div");
+  head.className = "hint";
+  head.textContent = "CONTACT — the line at the bottom of the page.";
+  box.appendChild(head);
+
+  state.model.contact.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.append(
+      field("Label", item.text, (v) => { item.text = v; }),
+      field("Link", item.url, (v) => { item.url = v; })
+    );
+    box.appendChild(row);
+  });
+}
+
+function renderProject(box) {
+  const p = current();
+  if (!p) { box.innerHTML = '<div class="empty">No project selected.</div>'; return; }
+
+  const row = document.createElement("div");
+  row.className = "row";
+  row.append(
+    field("Title", p.title, (v) => { p.title = v; renderNav(); }),
+    field("Headline", p.headline, (v) => { p.headline = v; })
+  );
+  box.appendChild(row);
+
+  box.appendChild(field("Prose — blank line between paragraphs", p.prose.join("\n\n"),
+    (v) => { p.prose = v.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean); }, { textarea: true }));
+
+  box.appendChild(field("Stack — comma separated (drives icons and the language table)",
+    p.stack.join(", "), (v) => { p.stack = v.split(",").map((s) => s.trim()).filter(Boolean); },
+    { placeholder: "React, Node.js, Express" }));
+
+  box.appendChild(field("Details — the italic tail of the stack line", p.details,
+    (v) => { p.details = v; }, { placeholder: "menu as data · order flow · mobile first" }));
+
+  const links = document.createElement("div");
+  links.className = "row";
+  links.append(
+    field("Source URL (optional)", p.source, (v) => { p.source = v; }, { type: "url" }),
+    field("Live URL (optional)", p.live, (v) => { p.live = v; }, { type: "url" })
+  );
+  box.appendChild(links);
+
+  const head = document.createElement("label");
+  head.innerHTML = "<span>Badges</span>";
+  box.appendChild(head);
+
+  const badges = document.createElement("div");
+  badges.className = "badges";
+  p.badges.forEach((b, i) => {
+    const line = document.createElement("div");
+    line.className = "badge-row";
+    const label = document.createElement("input");
+    label.type = "text"; label.value = b.label;
+    label.addEventListener("input", () => {
+      b.label = label.value;
+      delete b.enc;
+      markDirty(); renderNav(); schedulePreview();
+    });
+    const color = document.createElement("select");
+    color.className = "swatch";
+    [...new Set([...state.model.badgeColors, b.color])].forEach((c) => {
+      const o = document.createElement("option");
+      o.value = c; o.textContent = c; o.selected = c === b.color;
+      color.appendChild(o);
+    });
+    color.addEventListener("change", () => { b.color = color.value; markDirty(); schedulePreview(); });
+    const del = document.createElement("button");
+    del.className = "icon-btn"; del.textContent = "✕"; del.title = "remove badge";
+    del.addEventListener("click", () => { p.badges.splice(i, 1); markDirty(); renderProjectRefresh(); });
+    line.append(label, color, del);
+    badges.appendChild(line);
+  });
+  const add = document.createElement("button");
+  add.className = "ghost";
+  add.textContent = "+ Add badge";
+  add.addEventListener("click", () => { p.badges.push({ label: "PLATFORM PWA", color: "6E7681" }); markDirty(); renderProjectRefresh(); });
+  badges.appendChild(add);
+  box.appendChild(badges);
+
+  schedulePreview();
+}
+
+function renderProjectRefresh() {
+  const box = el("editor");
+  box.innerHTML = "";
+  renderProject(box);
+}
+
+let previewTimer = null;
+function schedulePreview() {
+  if (state.view !== "project" || !state.model) {
+    el("preview").textContent = "Profile view — no block preview.";
+    return;
+  }
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    try {
+      el("preview").textContent = ProfileCore.renderBlock(current(), state.index + 1);
+    } catch (e) { el("preview").textContent = String(e); }
+  }, 200);
+}
+
+/* ── wiring ─────────────────────────────────────────────────────────── */
+
+async function boot() {
+  setStatus("loading README.md…");
+  try {
+    await loadReadme();
+    setStatus("loaded from this checkout", "ok");
+  } catch (e) {
+    state.loaded = false;
+    setStatus("cannot load README.md: " + e.message, "bad");
+    render();
+  }
+}
+
+el("save").addEventListener("click", saveReadme);
+el("addProject").addEventListener("click", addProject);
+el("reload").addEventListener("click", () => {
+  if (state.dirty && !confirm("Discard local edits and re-read README.md?")) return;
+  boot();
+});
+document.querySelectorAll("nav [data-view]").forEach((b) =>
+  b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
+window.addEventListener("beforeunload", (e) => { if (state.dirty) e.preventDefault(); });
+
+boot();
+</script>
+</body>
+</html>
