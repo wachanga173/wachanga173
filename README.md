@@ -169,6 +169,25 @@ The product was already good; the web presence was a phone number on a flyer. Th
 
 <br/>
 
+<a name="wachangasecurity"></a>
+### <samp>07</samp>&nbsp; Wachangasecurity
+
+![STATUS LIVE](https://img.shields.io/badge/STATUS%20LIVE-0E4B54?style=flat-square&labelColor=0D1117)
+
+**AI Autonomous Penetration Testing System (Go Backend + Next.js Frontend)**
+
+wachangasecurity is an LLM multi-agent driven autonomous penetration testing system: Go monolithic backend (embedded Next.js frontend) + PostgreSQL, agent capabilities provided by norma SDK (agentcore / tool / permission / harness / memory / transcript). Core is dual-graph architecture, plus two autonomy mechanisms around it: worker inter-process level information exchange and planner multi-round shared todo list stable attack chain.
+
+> `JavaScript` `Typescript` `Go` `Shell` `Vue` `PostgreSQL`
+
+<img height="32" src="https://skillicons.dev/icons?i=js,typescript,go,shell,vue,postgres&theme=dark" alt="JavaScript, Typescript, Go, Shell, Vue, PostgreSQL" />
+
+<br/>
+
+**[Source →](https://github.com/wachanga173/wachangasecurity)**
+
+<br/>
+
 <a name="stack"></a>
 
 ## — THE STACK
@@ -204,24 +223,28 @@ The product was already good; the web presence was a phone number on a flyer. Th
 <!-- STATS:END -->
 
 <!-- LANGS:START -->
-<sub>**25 named mentions across 6 projects** — recomputed from the stack line of every entry above, once per project.</sub>
+<sub>**31 named mentions across 7 projects** — recomputed from the stack line of every entry above, once per project.</sub>
 
 | Technology | Projects | Weight |
 |:--|:--:|:--|
-| JavaScript | 4 | `██████████` 16% |
-| MySQL | 3 | `████████░░` 12% |
-| React | 2 | `█████░░░░░` 8% |
-| Node.js | 2 | `█████░░░░░` 8% |
-| Express | 2 | `█████░░░░░` 8% |
-| Tailwind CSS | 2 | `█████░░░░░` 8% |
-| HTML | 2 | `█████░░░░░` 8% |
-| CSS | 2 | `█████░░░░░` 8% |
-| Docker | 1 | `██░░░░░░░░` 4% |
-| MongoDB | 1 | `██░░░░░░░░` 4% |
-| Typescript | 1 | `██░░░░░░░░` 4% |
-| TypeScript | 1 | `██░░░░░░░░` 4% |
-| Electron | 1 | `██░░░░░░░░` 4% |
-| SQLite | 1 | `██░░░░░░░░` 4% |
+| JavaScript | 5 | `██████████` 16% |
+| MySQL | 3 | `██████░░░░` 10% |
+| React | 2 | `████░░░░░░` 6% |
+| Node.js | 2 | `████░░░░░░` 6% |
+| Express | 2 | `████░░░░░░` 6% |
+| Tailwind CSS | 2 | `████░░░░░░` 6% |
+| Typescript | 2 | `████░░░░░░` 6% |
+| HTML | 2 | `████░░░░░░` 6% |
+| CSS | 2 | `████░░░░░░` 6% |
+| Docker | 1 | `██░░░░░░░░` 3% |
+| MongoDB | 1 | `██░░░░░░░░` 3% |
+| TypeScript | 1 | `██░░░░░░░░` 3% |
+| Electron | 1 | `██░░░░░░░░` 3% |
+| SQLite | 1 | `██░░░░░░░░` 3% |
+| Go | 1 | `██░░░░░░░░` 3% |
+| Shell | 1 | `██░░░░░░░░` 3% |
+| Vue | 1 | `██░░░░░░░░` 3% |
+| PostgreSQL | 1 | `██░░░░░░░░` 3% |
 <!-- LANGS:END -->
 
 <p align="center">
