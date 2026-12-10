@@ -215,11 +215,11 @@ wachangasecurity is an LLM multi-agent driven autonomous penetration testing sys
 <sub>**The languages below are counted once, from the projects in this page** — public and private alike. The contributions are GitHub's own calendar.</sub>
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=wachanga173&show_icons=true&rank_icon=github&hide_border=true&bg_color=0D1117&title_color=03ABA1&icon_color=066C7B&text_color=C9D1D9&border_radius=8&cache_seconds=1440&v=e71c096cdd" alt="GitHub stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=wachanga173&show_icons=true&rank_icon=github&hide_border=true&bg_color=0D1117&title_color=03ABA1&icon_color=066C7B&text_color=C9D1D9&border_radius=8&cache_seconds=1440&v=9b7a59b387" alt="GitHub stats" />
 </p>
 
 <!-- STATS:START -->
-<p align="center"><sub><b>1,681</b> contributions in the last year &nbsp;·&nbsp; <b>178</b> active days &nbsp;·&nbsp; current streak <b>1 day</b> (Dec 9)&nbsp;·&nbsp; longest <b>16 days</b> (Apr 1 – 16)</sub></p>
+<p align="center"><sub><b>1,695</b> contributions in the last year &nbsp;·&nbsp; <b>179</b> active days &nbsp;·&nbsp; current streak <b>2 days</b> (Dec 9 – 10)&nbsp;·&nbsp; longest <b>16 days</b> (Apr 1 – 16)</sub></p>
 <!-- STATS:END -->
 
 <!-- LANGS:START -->
@@ -248,7 +248,7 @@ wachangasecurity is an LLM multi-agent driven autonomous penetration testing sys
 <!-- LANGS:END -->
 
 <p align="center">
-  <img width="470" src="https://streak-stats.demolab.com?user=wachanga173&hide_border=true&background=0D1117&stroke=066C7B&ring=03ABA1&fire=03ABA1&currStreakNum=C9D1D9&currStreakLabel=03ABA1&sideNums=C9D1D9&sideLabels=C9D1D9&dates=6E7681&v=e71c096cdd" alt="Contribution streak" />
+  <img width="470" src="https://streak-stats.demolab.com?user=wachanga173&hide_border=true&background=0D1117&stroke=066C7B&ring=03ABA1&fire=03ABA1&currStreakNum=C9D1D9&currStreakLabel=03ABA1&sideNums=C9D1D9&sideLabels=C9D1D9&dates=6E7681&v=9b7a59b387" alt="Contribution streak" />
 </p>
 
 <br/>
@@ -269,7 +269,7 @@ wachangasecurity is an LLM multi-agent driven autonomous penetration testing sys
 
 <div align="center">
 <sub>— end of index —</sub><br/>
-<sub>Last updated <b><!-- UPDATED:START -->7 December 2026<!-- UPDATED:END --></b> · <a href="#index">back to top ↑</a></sub>
+<sub>Last updated <b><!-- UPDATED:START -->9 December 2026<!-- UPDATED:END --></b> · <a href="#index">back to top ↑</a></sub>
 </div>
 
 <!--
