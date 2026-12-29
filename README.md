@@ -178,9 +178,9 @@ The product was already good; the web presence was a phone number on a flyer. Th
 
 wachangasecurity is an LLM multi-agent driven autonomous penetration testing system: Go monolithic backend (embedded Next.js frontend) + PostgreSQL, agent capabilities provided by norma SDK (agentcore / tool / permission / harness / memory / transcript). Core is dual-graph architecture, plus two autonomy mechanisms around it: worker inter-process level information exchange and planner multi-round shared todo list stable attack chain.
 
-> `JavaScript` `Typescript` `Go` `PowerShell` `Vue` `PostgreSQL` — *The project has been made private for now*
+> `JavaScript` `Typescript` `Go` `PowerShell` `Vue` `PostgreSQL` `NextJS` `SQLite` — *The project has been made private for now*
 
-<img height="32" src="https://skillicons.dev/icons?i=js,typescript,go,powershell,vue,postgres&theme=dark" alt="JavaScript, Typescript, Go, PowerShell, Vue, PostgreSQL" />
+<img height="32" src="https://skillicons.dev/icons?i=js,typescript,go,powershell,vue,postgres,nextjs,sqlite&theme=dark" alt="JavaScript, Typescript, Go, PowerShell, Vue, PostgreSQL, NextJS, SQLite" />
 
 <br/>
 
@@ -223,28 +223,29 @@ wachangasecurity is an LLM multi-agent driven autonomous penetration testing sys
 <!-- STATS:END -->
 
 <!-- LANGS:START -->
-<sub>**31 named mentions across 7 projects** — recomputed from the stack line of every entry above, once per project.</sub>
+<sub>**33 named mentions across 7 projects** — recomputed from the stack line of every entry above, once per project.</sub>
 
 | Technology | Projects | Weight |
 |:--|:--:|:--|
-| JavaScript | 5 | `██████████` 16% |
-| MySQL | 3 | `██████░░░░` 10% |
+| JavaScript | 5 | `██████████` 15% |
+| MySQL | 3 | `██████░░░░` 9% |
 | React | 2 | `████░░░░░░` 6% |
 | Node.js | 2 | `████░░░░░░` 6% |
 | Express | 2 | `████░░░░░░` 6% |
 | Tailwind CSS | 2 | `████░░░░░░` 6% |
 | Typescript | 2 | `████░░░░░░` 6% |
+| SQLite | 2 | `████░░░░░░` 6% |
 | HTML | 2 | `████░░░░░░` 6% |
 | CSS | 2 | `████░░░░░░` 6% |
 | Docker | 1 | `██░░░░░░░░` 3% |
 | MongoDB | 1 | `██░░░░░░░░` 3% |
 | TypeScript | 1 | `██░░░░░░░░` 3% |
 | Electron | 1 | `██░░░░░░░░` 3% |
-| SQLite | 1 | `██░░░░░░░░` 3% |
 | Go | 1 | `██░░░░░░░░` 3% |
 | PowerShell | 1 | `██░░░░░░░░` 3% |
 | Vue | 1 | `██░░░░░░░░` 3% |
 | PostgreSQL | 1 | `██░░░░░░░░` 3% |
+| NextJS | 1 | `██░░░░░░░░` 3% |
 <!-- LANGS:END -->
 
 <p align="center">
